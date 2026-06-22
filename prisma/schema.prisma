@@ -1,0 +1,39 @@
+// Prisma schema for the Fator R calculator (Simples Nacional).
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+/// One bookkeeping month: the gross revenue and the payroll/pró-labore paid.
+/// The Fator R is computed from the running totals of these rows (see
+/// src/lib/calc.ts). One entry per (year, month).
+model MonthEntry {
+  id           String   @id @default(cuid())
+  year         Int
+  month        Int // 0 = Janeiro … 11 = Dezembro
+  receitaBruta Float    @default(0) // gross revenue (BRL)
+  proLabore    Float    @default(0) // payroll + pró-labore (BRL)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // A given month can only be registered once.
+  @@unique([year, month])
+}
+
+/// Singleton row holding the tax parameters used in the calculations. Editable
+/// from /configuracoes so the rules aren't hard-coded constants. The app always
+/// reads/writes the row with id = "singleton".
+model Settings {
+  id               String   @id @default("singleton")
+  fatorRTarget     Float    @default(28) // % minimum to fall under Anexo III
+  inssRate         Float    @default(11) // % INSS over pró-labore
+  salarioMinimo2025 Float   @default(1518)
+  salarioMinimo2026 Float   @default(1621)
+  updatedAt        DateTime @updatedAt
+}

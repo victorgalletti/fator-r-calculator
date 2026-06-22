@@ -1,0 +1,17 @@
+services:
+  fator-r:
+    build: .
+    image: fator-r
+    container_name: fator-r
+    ports:
+      - "7777:3000" # acesse em http://localhost:7777
+    environment:
+      - DATABASE_URL=file:/data/dev.db
+      - NODE_ENV=production
+    volumes:
+      - fator-r-db:/data # SQLite database
+    # Não sobe sozinho quando o Docker inicia; você controla manualmente.
+    restart: "no"
+
+volumes:
+  fator-r-db:

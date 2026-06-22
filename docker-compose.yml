@@ -1,3 +1,5 @@
+name: fator-r # nome fixo do projeto -> volume "fator-r_fator-r-db" (bate com os scripts)
+
 services:
   fator-r:
     build: .

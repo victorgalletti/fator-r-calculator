@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   title: "Fator R",
   description:
     "Calculadora de Fator R do Simples Nacional — acompanhe o enquadramento entre Anexo III e Anexo V.",
+  // app/icon.* only auto-detects ico/png/jpg/svg, so point the favicon at the
+  // webp in /public explicitly.
+  icons: { icon: "/icon.webp" },
 };
 
 // Runs before hydration (server-rendered, so no "client script" warning) to
